@@ -21,6 +21,7 @@ The program runs in the terminal. Users can add products, update quantities, sea
 
 ```bash
 npm install
+npm test
 npm run check
 npm run build
 npm run demo
@@ -59,14 +60,29 @@ stockwise-typescript/
     models.ts      # Typed interfaces, union types, Product class
     inventory.ts   # Inventory management and recursive traversal
     storage.ts     # Async JSON persistence and validation
+  tests/            # Jest unit tests
   data/             # Generated inventory data lives here
+  jest.config.cjs   # Jest configuration
   README.md
   package.json
   tsconfig.json
+  tsconfig.test.json
   .gitignore
 ```
 
-## Testing Checklist
+## Unit Tests
+
+Jest runs the TypeScript tests in `tests/` through `ts-jest` in Node.js. The tests use a separate TypeScript configuration so Jest types and test files stay outside the application build. They exercise product validation, inventory operations, stock adjustments, recursive totals, search, and low-stock filtering with in-memory fixtures. They never read or write `data/inventory.json`.
+
+Run these commands from the project root.
+
+```bash
+npm test
+npm run check
+npm run build
+```
+
+## Manual Testing Checklist
 
 1. Run `npm run check` and `npm run build` successfully.
 2. Run `npm run demo` and see terminal output for all required concepts.
@@ -84,7 +100,6 @@ stockwise-typescript/
 
 ## Future Work
 
-- Add unit tests with Jest or Vitest
 - Add CSV export and import
 - Add product sales and stock transaction history
 - Add user accounts and cloud synchronization
